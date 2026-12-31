@@ -12,12 +12,12 @@
       gtag('config', 'G-RSFN4VKE4W');
       gtag('config', 'AW-18089185294');
     </script>
-    
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CORE Demo</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-    
+    <title>CORE — Visual Intelligence</title>
+    <link rel="icon" type="image/png" href="/demo/favicon.png">
+
     <style>
         * {
             margin: 0;
@@ -29,6 +29,7 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
+            background: #ffffff;
         }
 
         iframe {
@@ -38,7 +39,7 @@
             display: block;
         }
 
-        /* Invisible clickable hotspot over the top-left "CORE World Model" logo & text in the iframe header */
+        /* Invisible clickable hotspot over the top-left "CORE World Model" logo & text on sign-in pages */
         .home-hotspot-wrapper {
             position: fixed;
             top: 0;
@@ -47,13 +48,17 @@
             padding: 24px 16px;
             pointer-events: none;
             z-index: 9999;
-            display: flex;
+            display: none;
             justify-content: center;
+        }
+
+        .home-hotspot-wrapper.visible {
+            display: flex;
         }
 
         .home-hotspot-container {
             width: 100%;
-            max-width: 64rem; /* matches Tailwind max-w-5xl (1024px) inside the app */
+            max-width: 64rem;
             display: flex;
             align-items: center;
         }
@@ -71,24 +76,60 @@
     </style>
 </head>
 <body>
-    <div class="home-hotspot-wrapper">
+    <div id="home-hotspot" class="home-hotspot-wrapper">
         <div class="home-hotspot-container">
             <a href="/" class="home-hotspot-link" aria-label="Back to CORE Home" title="Back to Home"></a>
         </div>
     </div>
 
-    <iframe 
+    <iframe
         id="demo-iframe"
-        title="CORE Demo"
-        allow="accelerometer; camera; microphone"
+        title="CORE Platform"
+        allow="accelerometer; camera; microphone; clipboard-write"
     ></iframe>
     <script>
-        const iframe = document.getElementById('demo-iframe');
-        if (window.location.pathname.startsWith('/signin')) {
-            iframe.src = 'https://starnetwork-coreworldmodel.hf.space/';
-        } else {
-            iframe.src = 'https://core-console-eight.vercel.app/';
-        }
+        (function () {
+            var APP_ORIGIN = 'https://starnetwork-coreworldmodel.hf.space';
+            var iframe = document.getElementById('demo-iframe');
+            var hotspot = document.getElementById('home-hotspot');
+            var pathname = window.location.pathname || '/';
+            var search = window.location.search || '';
+            var hash = window.location.hash || '';
+
+            if (pathname === '/demo' || pathname.startsWith('/demo/')) {
+                document.title = 'CORE — Console Demo';
+                iframe.src = 'https://core-console-eight.vercel.app/';
+                return;
+            }
+
+            if (pathname === '/signin' || pathname.startsWith('/signin/')) {
+                document.title = 'CORE — Sign In';
+                if (hotspot) hotspot.classList.add('visible');
+                iframe.src = APP_ORIGIN + '/' + search + hash;
+                return;
+            }
+
+            if (pathname === '/login' || pathname.startsWith('/login/')) {
+                document.title = 'CORE — Sign In';
+                if (hotspot) hotspot.classList.add('visible');
+            } else if (pathname.startsWith('/docs')) {
+                document.title = 'CORE — API & MCP Documentation';
+            } else if (pathname.startsWith('/pricing')) {
+                document.title = 'CORE — Pricing';
+            } else if (pathname.startsWith('/apps')) {
+                document.title = 'CORE — Built with CORE';
+            } else if (pathname.startsWith('/app')) {
+                document.title = 'CORE — Workspace';
+            } else if (pathname.startsWith('/r/')) {
+                document.title = 'CORE — Shared Audit Report';
+            } else if (pathname.startsWith('/privacy')) {
+                document.title = 'CORE — Privacy Policy';
+            } else if (pathname.startsWith('/terms')) {
+                document.title = 'CORE — Terms of Service';
+            }
+
+            iframe.src = APP_ORIGIN + pathname + search + hash;
+        })();
     </script>
 </body>
 </html>

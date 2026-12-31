@@ -5,7 +5,7 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Redirect /demo to demo folder
+# Main-domain iframe wrapper routes (keeps URLs cleanly on https://coreworldmodel.com/...)
 [[redirects]]
   from = "/demo"
   to = "/demo/index.html"
@@ -19,6 +19,66 @@
 [[redirects]]
   from = "/demo/*"
   to = "/demo/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/docs"
+  to = "/demo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/docs/*"
+  to = "/demo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/demo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/login/*"
+  to = "/demo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/app"
+  to = "/demo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/app/*"
+  to = "/demo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/pricing"
+  to = "/demo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/apps"
+  to = "/demo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/apps/*"
+  to = "/demo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/demo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/demo/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/r/*"
+  to = "/demo/index.html"
   status = 200
 
 # SPA fallback for landing page

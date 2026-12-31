@@ -23,6 +23,7 @@ import { ContactModal } from './components/ContactModal';
 import { supabase } from './lib/supabase';
 import {
   APP_LINKS,
+  APP_URL,
   BillingConfig,
   DEFAULT_BILLING_CONFIG,
   fetchBillingConfig,
@@ -30,7 +31,24 @@ import {
   MarketplaceApp,
 } from './lib/coreApi';
 
+const EMBEDDED_APP_PREFIXES = [
+  '/docs',
+  '/login',
+  '/app',
+  '/pricing',
+  '/apps',
+  '/privacy',
+  '/terms',
+  '/r/',
+] as const;
+
+const isEmbeddedAppPath = (pathname: string): boolean =>
+  EMBEDDED_APP_PREFIXES.some((prefix) =>
+    prefix.endsWith('/') ? pathname.startsWith(prefix) : pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+
 const App: React.FC = () => {
+  const currentPathname = typeof window !== 'undefined' ? window.location.pathname : '/';
   const [scrolled, setScrolled] = useState(false);
   const [view, setView] = useState<'landing' | 'auth' | 'docs' | 'admin'>('landing');
   const [showPricingModal, setShowPricingModal] = useState(false);
@@ -54,6 +72,7 @@ const App: React.FC = () => {
 
   // Silently hydrate live billing config and marketplace showcase
   useEffect(() => {
+    if (isEmbeddedAppPath(currentPathname)) return;
     const controller = new AbortController();
     Promise.all([
       fetchBillingConfig(controller.signal),
@@ -64,7 +83,7 @@ const App: React.FC = () => {
       setMarketplaceApps(liveApps);
     });
     return () => controller.abort();
-  }, []);
+  }, [currentPathname]);
 
   const checkAdminStatus = async () => {
     const {
@@ -113,6 +132,20 @@ const App: React.FC = () => {
     setView('landing');
     window.location.hash = '';
   };
+
+  if (isEmbeddedAppPath(currentPathname)) {
+    const iframeSrc = `${APP_URL}${currentPathname}${window.location.search}${window.location.hash}`;
+    return (
+      <div className="w-screen h-screen overflow-hidden bg-white">
+        <iframe
+          src={iframeSrc}
+          title="CORE Platform"
+          allow="accelerometer; camera; microphone; clipboard-write"
+          className="w-full h-full border-0 block"
+        />
+      </div>
+    );
+  }
 
   if (view === 'admin') {
     return <AdminDashboard onLogout={handleLogout} />;

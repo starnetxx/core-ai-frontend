@@ -4,16 +4,16 @@ export const APP_URL = (
 ).replace(/\/+$/, '');
 
 export const APP_LINKS = {
-  docs: `${APP_URL}/docs`,
-  pricing: `${APP_URL}/pricing`,
-  login: `${APP_URL}/login`,
-  signup: `${APP_URL}/login?mode=signup`,
-  studio: `${APP_URL}/app?tab=analyze`,
-  developers: `${APP_URL}/app?tab=developers`,
-  billing: `${APP_URL}/app?tab=billing`,
-  apps: `${APP_URL}/apps`,
-  privacy: `${APP_URL}/privacy`,
-  terms: `${APP_URL}/terms`,
+  docs: '/docs',
+  pricing: '/pricing',
+  login: '/login',
+  signup: '/login?mode=signup',
+  studio: '/app?tab=analyze',
+  developers: '/app?tab=developers',
+  billing: '/app?tab=billing',
+  apps: '/apps',
+  privacy: '/privacy',
+  terms: '/terms',
 } as const;
 
 export type SandboxPresetId =
