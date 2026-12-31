@@ -5,6 +5,7 @@ export const APP_URL = (
 
 export const APP_LINKS = {
   docs: `${APP_URL}/docs`,
+  pricing: `${APP_URL}/pricing`,
   login: `${APP_URL}/login`,
   signup: `${APP_URL}/login?mode=signup`,
   studio: `${APP_URL}/app?tab=analyze`,

@@ -9,6 +9,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
 .font-display {
   font-family: 'Space Grotesk', 'Inter', sans-serif;
 }

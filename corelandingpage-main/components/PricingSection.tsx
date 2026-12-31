@@ -265,7 +265,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               <span className="font-normal text-slate-500">— credits never expire</span>
             </p>
             <p className="text-xs text-slate-500 mt-1">
-              Pay globally with Stripe (USD) or locally with Paystack (NGN/cards).
+              Pay globally with Stripe (USD) or locally with Paystack (NGN/cards).{' '}
+              <a
+                href={APP_LINKS.pricing}
+                className="font-semibold text-[#1E8E3E] hover:text-[#166d2e] transition-colors"
+              >
+                Full plan details →
+              </a>
             </p>
           </div>
 
