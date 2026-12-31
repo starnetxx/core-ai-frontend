@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RSFN4VKE4W"></script>
@@ -12,58 +12,16 @@
       gtag('config', 'G-RSFN4VKE4W');
       gtag('config', 'AW-18089185294');
     </script>
-
-    <!-- Prevent theme flash: Obsidian Dark Mode default unless user explicitly chose light -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          if (saved === 'light') {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.style.colorScheme = 'light';
-          } else {
-            document.documentElement.classList.add('dark');
-            document.documentElement.style.colorScheme = 'dark';
-          }
-        } catch (e) {
-          document.documentElement.classList.add('dark');
-        }
-      })();
-    </script>
-
+    
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CORE — Visual Intelligence, Video Audits &amp; Persistent Memory</title>
-    <meta
-      name="description"
-      content="Visual intelligence &amp; persistent memory for footage, teams, and AI agents. 12-second async video audits, Executive PDFs, autonomous Watch Rules, REST API, and native MCP server."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="CORE — Visual Intelligence, Video Audits &amp; Persistent Memory" />
-    <meta
-      property="og:description"
-      content="Drop any CCTV clip, warehouse walkthrough, or batch photos for 12-second video tracking &amp; executive audit PDFs—or connect your AI agents via REST API &amp; native MCP."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="CORE — Visual Intelligence, Video Audits &amp; Persistent Memory" />
-    <meta
-      name="twitter:description"
-      content="Visual intelligence &amp; persistent memory for footage, teams, and AI agents. Powered by V2 OVIS + BoltzMind Persistence Physics and ODIN."
-    />
-
-    <link
-      rel="icon"
-      type="image/png"
-      href="https://i.ibb.co/WWmbYNHR/Whats-App-Image-2026-01-28-at-12-55-41-AM-removebg-preview.png"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <title>CORE | Cognitive Objects Representation Engine</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co/WWmbYNHR/Whats-App-Image-2026-01-28-at-12-55-41-AM-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-[var(--bg-canvas)] text-[var(--fg-primary)] overflow-x-hidden antialiased">
+  <body class="bg-white text-slate-900 overflow-x-hidden antialiased selection:bg-[#34A853]/20 selection:text-slate-900">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

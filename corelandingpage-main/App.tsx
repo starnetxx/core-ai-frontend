@@ -1,103 +1,157 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
-import { HeroWorkbench } from './components/HeroWorkbench';
-import { MetricsBar } from './components/MetricsBar';
-import { PlatformBento } from './components/PlatformBento';
-import { DeveloperCodeStrip } from './components/DeveloperCodeStrip';
-import { SolutionsTabs } from './components/SolutionsTabs';
+import { Hero } from './components/Hero';
+import { LivePhotoAudit } from './components/LivePhotoAudit';
+import { ProblemSolutionSection } from './components/ProblemSolutionSection';
+import { HowItWorks } from './components/HowItWorks';
+import { SelfAwareReliability } from './components/SelfAwareReliability';
+import { CapabilitiesStrip } from './components/CapabilitiesStrip';
+import { Benefits } from './components/Benefits';
+import { UseCases } from './components/UseCases';
+import { DeveloperApiSection } from './components/DeveloperApiSection';
+import { PromptMarketing } from './components/PromptMarketing';
 import { PricingSection } from './components/PricingSection';
-import { FaqAccordion } from './components/FaqAccordion';
-import { FooterSection } from './components/FooterSection';
+import { About } from './components/About';
+import { CTA } from './components/CTA';
+import { Footer } from './components/Footer';
+import { AuthPage } from './components/AuthPage';
+import { DocsPage } from './components/DocsPage';
+import { AdminDashboard } from './components/AdminDashboard';
+import { PricingModal } from './components/PricingModal';
+import { ContactModal } from './components/ContactModal';
+import { supabase } from './lib/supabase';
 import {
+  APP_LINKS,
   BillingConfig,
   DEFAULT_BILLING_CONFIG,
-  DEFAULT_MCP_INFO,
-  DEFAULT_PRESETS,
-  MarketplaceApp,
-  McpInfoResponse,
-  PresetConfig,
-  PresetId,
-} from './lib/coreConfig';
-import {
   fetchBillingConfig,
   fetchMarketplaceApps,
-  fetchMcpInfo,
-  fetchPresets,
+  MarketplaceApp,
 } from './lib/coreApi';
 
-function getInitialTheme(): 'dark' | 'light' {
-  if (typeof window === 'undefined') return 'dark';
-  try {
-    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
-  } catch {
-    return 'dark';
-  }
-}
-
 const App: React.FC = () => {
-  const [theme, setTheme] = useState<'dark' | 'light'>(getInitialTheme);
+  const [scrolled, setScrolled] = useState(false);
+  const [view, setView] = useState<'landing' | 'auth' | 'docs' | 'admin'>('landing');
+  const [showPricingModal, setShowPricingModal] = useState(false);
+  const [showContactModal, setShowContactModal] = useState(false);
   const [billing, setBilling] = useState<BillingConfig>(DEFAULT_BILLING_CONFIG);
-  const [presets, setPresets] = useState<Record<PresetId, PresetConfig>>(DEFAULT_PRESETS);
-  const [mcpInfo, setMcpInfo] = useState<McpInfoResponse>(DEFAULT_MCP_INFO);
   const [marketplaceApps, setMarketplaceApps] = useState<MarketplaceApp[]>([]);
 
-  // Sync Obsidian Dark / Crisp Daylight theme to <html> and localStorage
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      root.style.colorScheme = 'dark';
-    } else {
-      root.classList.remove('dark');
-      root.style.colorScheme = 'light';
-    }
-    try {
-      localStorage.setItem('theme', theme);
-    } catch {
-      // ignore storage errors in restricted environments
-    }
-  }, [theme]);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
 
-  // Hydrate live public API endpoints in parallel with graceful static fallbacks
+    // Check for admin view in hash
+    if (window.location.hash === '#admin') {
+      void checkAdminStatus();
+    }
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Silently hydrate live billing config and marketplace showcase
   useEffect(() => {
     const controller = new AbortController();
-    const { signal } = controller;
-
     Promise.all([
-      fetchBillingConfig(signal),
-      fetchPresets(signal),
-      fetchMcpInfo(signal),
-      fetchMarketplaceApps(signal),
-    ]).then(([liveBilling, livePresets, liveMcp, liveApps]) => {
-      if (signal.aborted) return;
+      fetchBillingConfig(controller.signal),
+      fetchMarketplaceApps(controller.signal),
+    ]).then(([liveBilling, liveApps]) => {
+      if (controller.signal.aborted) return;
       setBilling(liveBilling);
-      setPresets(livePresets);
-      setMcpInfo(liveMcp);
       setMarketplaceApps(liveApps);
     });
-
     return () => controller.abort();
   }, []);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const checkAdminStatus = async () => {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (user) {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('is_admin')
+        .eq('id', user.id)
+        .single();
+
+      if (profile?.is_admin) {
+        setView('admin');
+      } else {
+        setView('landing');
+      }
+    } else {
+      setView('auth');
+    }
   };
+
+  const navigateToSignup = () => {
+    window.location.href = APP_LINKS.signup;
+  };
+
+  const navigateToLanding = () => {
+    setView('landing');
+    window.scrollTo(0, 0);
+  };
+
+  const handlePricingClick = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    const pricingSection = document.getElementById('pricing');
+    if (pricingSection) {
+      pricingSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleContactClick = () => {
+    setShowContactModal(true);
+  };
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    setView('landing');
+    window.location.hash = '';
+  };
+
+  if (view === 'admin') {
+    return <AdminDashboard onLogout={handleLogout} />;
+  }
+
+  if (view === 'auth') {
+    return <AuthPage onBack={navigateToLanding} />;
+  }
+
+  if (view === 'docs') {
+    return <DocsPage onBack={navigateToLanding} onTryDemo={navigateToSignup} />;
+  }
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--fg-primary)] transition-colors duration-200 relative">
-        <Navbar theme={theme} onToggleTheme={toggleTheme} />
+      <div className="min-h-screen bg-white text-[#0F172A] selection:bg-slate-200 selection:text-slate-900 relative">
+        {/* Modals */}
+        <PricingModal isOpen={showPricingModal} onClose={() => setShowPricingModal(false)} />
+        <ContactModal isOpen={showContactModal} onClose={() => setShowContactModal(false)} />
+
+        <Navbar isScrolled={scrolled} onPricingClick={handlePricingClick} />
+
         <main>
-          <HeroWorkbench mcpInfo={mcpInfo} />
-          <MetricsBar apps={marketplaceApps} />
-          <PlatformBento />
-          <DeveloperCodeStrip mcpInfo={mcpInfo} />
-          <SolutionsTabs presets={presets} />
+          <Hero onTryDemo={navigateToSignup} onPricingClick={handlePricingClick} />
+          <LivePhotoAudit />
+          <ProblemSolutionSection />
+          <HowItWorks />
+          <SelfAwareReliability />
+          <CapabilitiesStrip apps={marketplaceApps} />
+          <Benefits />
+          <UseCases />
+          <DeveloperApiSection />
+          <PromptMarketing />
           <PricingSection billing={billing} />
-          <FaqAccordion />
+          <About />
+          <CTA onTryDemo={navigateToSignup} onContactClick={handleContactClick} />
         </main>
-        <FooterSection />
+
+        <Footer onContactClick={handleContactClick} />
       </div>
     </MotionConfig>
   );

@@ -1,23 +1,55 @@
-import {
-  APP_URL,
-  BillingConfig,
-  DEFAULT_BILLING_CONFIG,
-  DEFAULT_MCP_INFO,
-  DEFAULT_PRESETS,
-  MarketplaceApp,
-  McpInfoResponse,
-  PresetConfig,
-  PresetId,
-  SandboxObject,
-  AuditScorecard,
-} from './coreConfig';
+export const APP_URL = (
+  import.meta.env.VITE_APP_URL ||
+  'https://starnetwork-coreworldmodel.hf.space'
+).replace(/\/+$/, '');
 
-export interface SandboxAnalyzeResponse {
-  preset: PresetId | string;
+export const APP_LINKS = {
+  docs: `${APP_URL}/docs`,
+  login: `${APP_URL}/login`,
+  signup: `${APP_URL}/login?mode=signup`,
+  studio: `${APP_URL}/app?tab=analyze`,
+  developers: `${APP_URL}/app?tab=developers`,
+  billing: `${APP_URL}/app?tab=billing`,
+  apps: `${APP_URL}/apps`,
+  privacy: `${APP_URL}/privacy`,
+  terms: `${APP_URL}/terms`,
+} as const;
+
+export type SandboxPresetId =
+  | 'general'
+  | 'security_cctv'
+  | 'retail_inventory'
+  | 'safety_ppe'
+  | 'property_inspection';
+
+export const SANDBOX_PRESETS: { id: SandboxPresetId; label: string }[] = [
+  { id: 'general', label: 'General' },
+  { id: 'security_cctv', label: 'Security & CCTV' },
+  { id: 'retail_inventory', label: 'Retail & Stock' },
+  { id: 'safety_ppe', label: 'Safety & PPE' },
+  { id: 'property_inspection', label: 'Property Inspection' },
+];
+
+export interface SandboxDetectedObject {
+  id?: string;
+  label: string;
+  confidence: number;
+  bbox: [number, number, number, number];
+}
+
+export interface SandboxScorecard {
+  score: number;
+  grade: string;
+  risk_level?: string;
+  action_items?: string[];
+}
+
+export interface SandboxAnalyzeResult {
+  preset: string;
   scene_description: string;
-  objects: SandboxObject[];
-  scorecard?: AuditScorecard;
-  elapsed_ms: number;
+  objects: SandboxDetectedObject[];
+  scorecard?: SandboxScorecard;
+  elapsed_ms?: number;
   sandbox_remaining?: number;
 }
 
@@ -28,28 +60,63 @@ export class SandboxRateLimitError extends Error {
   }
 }
 
-export const MAX_SANDBOX_FILE_BYTES = 4 * 1024 * 1024; // 4 MB client validation
+export interface BillingConfig {
+  stripe_enabled: boolean;
+  paystack_enabled: boolean;
+  prices: {
+    pro: { USD: number; NGN: number };
+    business: { USD: number; NGN: number };
+  };
+  credit_packs: {
+    pack_100: { name: string; credits: number; USD: number; NGN: number };
+    pack_350: { name: string; credits: number; USD: number; NGN: number };
+  };
+}
 
-export function fileToBase64DataUrl(file: File): Promise<string> {
+export const DEFAULT_BILLING_CONFIG: BillingConfig = {
+  stripe_enabled: true,
+  paystack_enabled: true,
+  prices: {
+    pro: { USD: 49, NGN: 69000 },
+    business: { USD: 149, NGN: 220000 },
+  },
+  credit_packs: {
+    pack_100: { name: 'Audit Pack 100', credits: 100, USD: 19, NGN: 29000 },
+    pack_350: { name: 'Studio Pack 350', credits: 350, USD: 49, NGN: 75000 },
+  },
+};
+
+export interface MarketplaceApp {
+  id: string;
+  name: string;
+  developer: string;
+  description: string;
+  external_link?: string;
+  tags?: string[];
+}
+
+export const MAX_SANDBOX_FILE_BYTES = 4 * 1024 * 1024; // 4 MB
+
+export function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === 'string') {
         resolve(reader.result);
       } else {
-        reject(new Error('Could not read image file.'));
+        reject(new Error('Could not read the selected image.'));
       }
     };
-    reader.onerror = () => reject(new Error('Failed to read selected image.'));
+    reader.onerror = () => reject(new Error('Failed to read the selected image.'));
     reader.readAsDataURL(file);
   });
 }
 
-export async function analyzeSandboxPhoto(
+export async function analyzeSandboxImage(
   imageBase64: string,
-  preset: PresetId = 'safety_ppe'
-): Promise<SandboxAnalyzeResponse> {
-  const response = await fetch(`${APP_URL}/api/sandbox/analyze`, {
+  preset: SandboxPresetId
+): Promise<SandboxAnalyzeResult> {
+  const res = await fetch(`${APP_URL}/api/sandbox/analyze`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -58,35 +125,36 @@ export async function analyzeSandboxPhoto(
     }),
   });
 
-  if (response.status === 429) {
-    let detail = 'Hourly free sandbox limit reached (5 runs/hour). Start a free account for 50 monthly runs & 50 MB videos.';
+  if (res.status === 429) {
+    let detail =
+      'You have reached the hourly sandbox limit. Create a free account for 50 monthly analyses and full video audits.';
     try {
-      const errData = (await response.json()) as { detail?: string };
-      if (errData?.detail) detail = errData.detail;
+      const err = (await res.json()) as { detail?: string };
+      if (err?.detail) detail = err.detail;
     } catch {
-      // keep default detail
+      // use fallback detail
     }
     throw new SandboxRateLimitError(detail);
   }
 
-  if (!response.ok) {
-    let detail = `Sandbox request failed (${response.status}).`;
+  if (!res.ok) {
+    let detail = `Analysis request failed (${res.status}). Please try again.`;
     try {
-      const errData = (await response.json()) as { detail?: string };
-      if (errData?.detail) detail = errData.detail;
+      const err = (await res.json()) as { detail?: string };
+      if (err?.detail) detail = err.detail;
     } catch {
-      // keep default detail
+      // use fallback detail
     }
     throw new Error(detail);
   }
 
-  const data = (await response.json()) as SandboxAnalyzeResponse;
+  const data = (await res.json()) as Partial<SandboxAnalyzeResult>;
   return {
     preset: data.preset || preset,
-    scene_description: data.scene_description || 'Visual analysis complete.',
+    scene_description: data.scene_description || 'Analysis complete.',
     objects: Array.isArray(data.objects) ? data.objects : [],
     scorecard: data.scorecard,
-    elapsed_ms: typeof data.elapsed_ms === 'number' ? data.elapsed_ms : 1650,
+    elapsed_ms: data.elapsed_ms,
     sandbox_remaining: data.sandbox_remaining,
   };
 }
@@ -95,14 +163,29 @@ export async function fetchBillingConfig(signal?: AbortSignal): Promise<BillingC
   try {
     const res = await fetch(`${APP_URL}/api/billing/config`, { signal });
     if (!res.ok) return DEFAULT_BILLING_CONFIG;
-    const data = (await res.json()) as Partial<BillingConfig>;
+    const data = (await res.json()) as {
+      stripe_enabled?: boolean;
+      paystack_enabled?: boolean;
+      prices?: {
+        pro?: { USD: number; NGN: number };
+        business?: { USD: number; NGN: number };
+        enterprise?: { USD: number; NGN: number };
+      };
+      credit_packs?: {
+        pack_100?: { name: string; credits: number; USD: number; NGN: number };
+        pack_350?: { name: string; credits: number; USD: number; NGN: number };
+      };
+    };
+
     return {
       stripe_enabled: data.stripe_enabled ?? DEFAULT_BILLING_CONFIG.stripe_enabled,
       paystack_enabled: data.paystack_enabled ?? DEFAULT_BILLING_CONFIG.paystack_enabled,
       prices: {
         pro: data.prices?.pro ?? DEFAULT_BILLING_CONFIG.prices.pro,
-        enterprise: data.prices?.enterprise ?? DEFAULT_BILLING_CONFIG.prices.enterprise,
-        business: data.prices?.business ?? data.prices?.enterprise ?? DEFAULT_BILLING_CONFIG.prices.business,
+        business:
+          data.prices?.business ??
+          data.prices?.enterprise ??
+          DEFAULT_BILLING_CONFIG.prices.business,
       },
       credit_packs: {
         pack_100: data.credit_packs?.pack_100 ?? DEFAULT_BILLING_CONFIG.credit_packs.pack_100,
@@ -111,41 +194,6 @@ export async function fetchBillingConfig(signal?: AbortSignal): Promise<BillingC
     };
   } catch {
     return DEFAULT_BILLING_CONFIG;
-  }
-}
-
-export async function fetchPresets(signal?: AbortSignal): Promise<Record<PresetId, PresetConfig>> {
-  try {
-    const res = await fetch(`${APP_URL}/api/presets`, { signal });
-    if (!res.ok) return DEFAULT_PRESETS;
-    const data = (await res.json()) as { presets?: Partial<Record<PresetId, PresetConfig>> };
-    if (!data?.presets) return DEFAULT_PRESETS;
-    return {
-      ...DEFAULT_PRESETS,
-      ...data.presets,
-    };
-  } catch {
-    return DEFAULT_PRESETS;
-  }
-}
-
-export async function fetchMcpInfo(signal?: AbortSignal): Promise<McpInfoResponse> {
-  try {
-    const res = await fetch(`${APP_URL}/api/mcp/info`, { signal });
-    if (!res.ok) return DEFAULT_MCP_INFO;
-    const data = (await res.json()) as Partial<McpInfoResponse>;
-    return {
-      name: data.name || DEFAULT_MCP_INFO.name,
-      version: data.version || DEFAULT_MCP_INFO.version,
-      protocolVersion: data.protocolVersion || DEFAULT_MCP_INFO.protocolVersion,
-      transport: data.transport || DEFAULT_MCP_INFO.transport,
-      endpoint: data.endpoint || DEFAULT_MCP_INFO.endpoint,
-      auth_header: data.auth_header || DEFAULT_MCP_INFO.auth_header,
-      tool_count: data.tool_count || (data.tools?.length ?? DEFAULT_MCP_INFO.tool_count),
-      tools: Array.isArray(data.tools) && data.tools.length > 0 ? data.tools : DEFAULT_MCP_INFO.tools,
-    };
-  } catch {
-    return DEFAULT_MCP_INFO;
   }
 }
 

@@ -1,197 +1,197 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Menu, Moon, Sun, X } from 'lucide-react';
-import { LINKS } from '../lib/coreConfig';
-import { DotMatrix } from './DotMatrix';
+import React, { useState } from 'react';
+import { APP_LINKS } from '../lib/coreApi';
 
-export interface NavbarProps {
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
+interface NavbarProps {
+  isScrolled: boolean;
+  onPricingClick: (e: React.MouseEvent) => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Sandbox', href: '#sandbox' },
-  { label: 'Platform', href: '#platform' },
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'API & MCP', href: '#developers' },
-] as const;
+export const Navbar: React.FC<NavbarProps> = ({ isScrolled, onPricingClick }) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-const CoreBrandMark: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <svg
-    width="22"
-    height="22"
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-    className={className}
-  >
-    <rect
-      x="2.25"
-      y="2.25"
-      width="19.5"
-      height="19.5"
-      rx="5"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeOpacity="0.88"
-    />
-    <path
-      d="M7.5 10V7.5H10M14 7.5H16.5V10M16.5 14V16.5H14M10 16.5H7.5V14"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="square"
-    />
-    <rect x="10.25" y="10.25" width="3.5" height="3.5" rx="0.75" fill="#10B981" />
-  </svg>
-);
+  const toggleMenu = () => setIsMobileMenuOpen((prev) => !prev);
+  const closeMenu = () => setIsMobileMenuOpen(false);
 
-export const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme }) => {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const reducedMotion = Boolean(useReducedMotion());
-
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileOpen]);
+  const whiteLogo = 'https://i.ibb.co/xqrNnFJj/CORE-01.png';
+  const blackLogo =
+    'https://i.ibb.co/0V8CCZQn/Whats-App-Image-2026-01-28-at-12-55-18-AM-removebg.png';
 
   return (
-    <header
-      className="sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80 backdrop-blur-md"
-      style={{
-        backgroundColor: 'color-mix(in srgb, var(--bg-canvas) 82%, transparent)',
-      }}
-    >
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Left: Brand + Status Pill + Desktop Links */}
-        <div className="flex items-center gap-3 sm:gap-5">
+    <>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-4 sm:px-6 md:px-10 ${
+          isScrolled ? 'py-3' : 'py-5'
+        }`}
+      >
+        <div
+          className={`max-w-7xl mx-auto flex items-center justify-between transition-all duration-300 rounded-full px-5 md:px-7 py-2.5 ${
+            isScrolled
+              ? 'bg-white/95 backdrop-blur-xl border border-[#E4E4E7] shadow-sm'
+              : 'bg-slate-950/35 backdrop-blur-md border border-white/15'
+          }`}
+        >
           <a
-            href="#sandbox"
-            className="group inline-flex items-center gap-2 text-[var(--fg-primary)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)] rounded-[6px]"
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex items-center gap-3 shrink-0"
           >
-            <CoreBrandMark className="transition-transform duration-200 group-hover:scale-[1.03]" />
-            <span className="text-[15px] font-semibold tracking-[-0.03em]">CORE</span>
+            <img
+              src={isScrolled ? blackLogo : whiteLogo}
+              alt="CORE Logo"
+              className="h-6 md:h-7 w-auto object-contain"
+            />
           </a>
 
-          <span
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[var(--muted-foreground)]"
-            title="CORE V2 OVIS Engine Online"
+          <div
+            className={`hidden lg:flex items-center gap-6 text-xs uppercase tracking-[0.14em] font-semibold transition-colors duration-200 ${
+              isScrolled ? 'text-slate-600' : 'text-white/85'
+            }`}
           >
-            <DotMatrix state="idle" size="sm" label="CORE system online" />
-            <span>V2 OVIS</span>
-          </span>
+            <a href="#sandbox" className="hover:text-[#34A853] transition-colors">
+              Sandbox
+            </a>
+            <a href="#how-it-works" className="hover:text-[#34A853] transition-colors">
+              Architecture
+            </a>
+            <a href="#reliability" className="hover:text-[#34A853] transition-colors">
+              Reliability
+            </a>
+            <a href="#solutions" className="hover:text-[#34A853] transition-colors">
+              Solutions
+            </a>
+            <a href="#developers" className="hover:text-[#34A853] transition-colors">
+              Developers
+            </a>
+            <a
+              href="#pricing"
+              onClick={onPricingClick}
+              className="hover:text-[#34A853] transition-colors"
+            >
+              Pricing
+            </a>
+            <a href={APP_LINKS.docs} className="hover:text-[#34A853] transition-colors">
+              Docs
+            </a>
+          </div>
 
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-0.5 pl-1">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="rounded-[6px] px-2.5 py-1.5 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg-primary)]"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          <div className="flex items-center gap-2.5">
+            <a
+              href={APP_LINKS.login}
+              className={`hidden md:inline-flex px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-colors duration-150 ${
+                isScrolled
+                  ? 'text-slate-700 hover:text-[#0F172A] hover:bg-slate-100'
+                  : 'text-white/90 hover:text-white hover:bg-white/10'
+              }`}
+            >
+              Log in
+            </a>
+            <a
+              href={APP_LINKS.signup}
+              className="inline-flex items-center gap-2 bg-[#34A853] text-white px-5 md:px-6 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-semibold hover:bg-[#1E8E3E] transition-colors duration-150"
+            >
+              <span>Start Free</span>
+            </a>
+
+            {/* Mobile Toggle */}
+            <button
+              type="button"
+              onClick={toggleMenu}
+              aria-label="Toggle Menu"
+              className={`lg:hidden p-2 rounded-full transition-colors ${
+                isScrolled
+                  ? 'text-slate-900 hover:bg-slate-100'
+                  : 'text-white hover:bg-white/10'
+              }`}
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {isMobileMenuOpen ? (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                ) : (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
+      </nav>
 
-        {/* Right: Theme Toggle + Auth + Mobile Menu Button */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={
-              theme === 'dark' ? 'Switch to Daylight light theme' : 'Switch to Obsidian dark theme'
-            }
-            title={theme === 'dark' ? 'Switch to Daylight mode' : 'Switch to Obsidian mode'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface)] text-[var(--muted-foreground)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg-primary)]"
-          >
-            {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-          </button>
-
+      {/* Mobile Menu Overlay */}
+      <div
+        className={`fixed inset-0 z-[45] bg-white transition-opacity duration-200 lg:hidden flex flex-col items-center justify-center p-8 ${
+          isMobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="flex flex-col items-center gap-6 text-[#0F172A] text-base font-semibold uppercase tracking-[0.16em]">
+          <a href="#sandbox" onClick={closeMenu} className="hover:text-[#1E8E3E] transition-colors">
+            Sandbox
+          </a>
           <a
-            href={LINKS.login}
-            className="hidden sm:inline-flex h-8 items-center rounded-[8px] px-2.5 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--fg-primary)]"
+            href="#how-it-works"
+            onClick={closeMenu}
+            className="hover:text-[#1E8E3E] transition-colors"
           >
+            Architecture
+          </a>
+          <a
+            href="#reliability"
+            onClick={closeMenu}
+            className="hover:text-[#1E8E3E] transition-colors"
+          >
+            Reliability
+          </a>
+          <a
+            href="#solutions"
+            onClick={closeMenu}
+            className="hover:text-[#1E8E3E] transition-colors"
+          >
+            Solutions
+          </a>
+          <a
+            href="#developers"
+            onClick={closeMenu}
+            className="hover:text-[#1E8E3E] transition-colors"
+          >
+            Developers
+          </a>
+          <a
+            href="#pricing"
+            onClick={(e) => {
+              closeMenu();
+              onPricingClick(e);
+            }}
+            className="hover:text-[#1E8E3E] transition-colors"
+          >
+            Pricing
+          </a>
+          <a href={APP_LINKS.docs} onClick={closeMenu} className="hover:text-[#1E8E3E] transition-colors">
+            Docs
+          </a>
+          <div className="w-16 h-px bg-[#E4E4E7] my-1" />
+          <a href={APP_LINKS.login} onClick={closeMenu} className="text-slate-600 hover:text-[#0F172A]">
             Log in
           </a>
-
           <a
-            href={LINKS.signup}
-            className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-[var(--fg-primary)] px-3.5 text-[13px] font-medium text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
+            href={APP_LINKS.signup}
+            onClick={closeMenu}
+            className="mt-1 bg-[#34A853] text-white px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-[#1E8E3E] transition-colors"
           >
-            <span>Start Free</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            Start Free
           </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface)] text-[var(--fg-primary)] transition-colors hover:border-[var(--border-hover)] md:hidden"
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
         </div>
       </div>
-
-      {/* Mobile Drawer */}
-      <AnimatePresence initial={false}>
-        {mobileOpen && (
-          <motion.div
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            animate={reducedMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] md:hidden"
-          >
-            <div className="mx-auto max-w-7xl space-y-1 px-4 py-3 sm:px-6">
-              <div className="mb-2 flex items-center justify-between rounded-[6px] border border-[var(--border-hairline)] bg-[var(--surface)] px-2.5 py-1.5">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] text-[var(--muted-foreground)]">
-                  <DotMatrix state="idle" size="sm" />
-                  <span>CORE V2 OVIS · ONLINE</span>
-                </span>
-                <span className="font-mono text-[10px] text-[var(--primary)]">MCP v2.0</span>
-              </div>
-
-              {NAV_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between rounded-[8px] px-3 py-2 text-[14px] font-medium text-[var(--fg-primary)] transition-colors hover:bg-[var(--surface-hover)]"
-                >
-                  <span>{item.label}</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[var(--muted-foreground)]" />
-                </a>
-              ))}
-
-              <div className="mt-3 flex items-center gap-2 border-t border-[var(--border-hairline)] pt-3">
-                <a
-                  href={LINKS.login}
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex h-9 flex-1 items-center justify-center rounded-[8px] border border-[var(--border-hairline)] bg-[var(--surface)] text-[13px] font-medium text-[var(--fg-primary)]"
-                >
-                  Log in
-                </a>
-                <a
-                  href={LINKS.signup}
-                  onClick={() => setMobileOpen(false)}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-[8px] bg-[var(--fg-primary)] text-[13px] font-medium text-[var(--bg-canvas)]"
-                >
-                  <span>Start Free</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+    </>
   );
 };

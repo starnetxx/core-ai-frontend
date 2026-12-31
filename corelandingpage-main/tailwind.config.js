@@ -1,6 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
   content: [
     "./index.html",
     "./App.tsx",
@@ -13,34 +12,29 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        display: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
-        canvas: 'var(--bg-canvas)',
-        foreground: 'var(--fg-primary)',
-        surface: 'var(--surface)',
-        'surface-card': 'var(--surface-card)',
-        'surface-elevated': 'var(--surface-elevated)',
-        'surface-hover': 'var(--surface-hover)',
-        muted: 'var(--muted-foreground)',
-        primary: {
-          DEFAULT: 'var(--primary)',
-          foreground: 'var(--primary-foreground)',
+        primary: '#34A853',
+      },
+      animation: {
+        'fade-in-up': 'fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      },
+      keyframes: {
+        'fade-in-up': {
+          'from': {
+            opacity: '0',
+            transform: 'translateY(24px)',
+          },
+          'to': {
+            opacity: '1',
+            transform: 'translateY(0)',
+          },
         },
-        alert: 'var(--alert)',
-        warning: 'var(--warning)',
-      },
-      borderRadius: {
-        card: '10px',
-        btn: '8px',
-        pill: '6px',
-      },
-      boxShadow: {
-        hairline: 'var(--hairline-shadow)',
-        'hairline-hover': 'var(--hairline-shadow-hover)',
       },
     },
   },
   plugins: [],
-};
+}

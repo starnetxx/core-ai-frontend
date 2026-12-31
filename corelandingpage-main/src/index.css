@@ -2,124 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Crisp Daylight Mode ────────────────────────────────────────────────── */
-:root {
-  --bg-canvas: #FFFFFF;
-  --fg-primary: #0E0E11;
-  --surface: #F9F9FB;
-  --surface-card: #FFFFFF;
-  --surface-elevated: #F4F4F6;
-  --surface-hover: #ECECF0;
-  --border-hairline: #E4E4E7;
-  --border-hover: rgba(9, 9, 11, 0.2);
-  --muted-foreground: #6D6D75;
-  --primary: #0D9668;
-  --primary-foreground: #FFFFFF;
-  --alert: #E11D48;
-  --warning: #D97706;
-  --grid-line: rgba(9, 9, 11, 0.045);
-  --hairline-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
-  --hairline-shadow-hover: 0 4px 12px rgba(9, 9, 11, 0.07);
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Obsidian Dark Mode (Default) ───────────────────────────────────────── */
-.dark {
-  --bg-canvas: #09090B;
-  --fg-primary: #FAFAFA;
-  --surface: #101013;
-  --surface-card: #101013;
-  --surface-elevated: #16161A;
-  --surface-hover: #1E1E24;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.18);
-  --muted-foreground: #94949E;
-  --primary: #10B981;
-  --primary-foreground: #09090B;
-  --alert: #F43F5E;
-  --warning: #F59E0B;
-  --grid-line: rgba(255, 255, 255, 0.04);
-  --hairline-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.03);
-  --hairline-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    background-color: var(--bg-canvas);
-    color: var(--fg-primary);
-  }
-
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background-color: var(--bg-canvas);
-    color: var(--fg-primary);
-  }
-
-  ::selection {
-    background-color: rgba(16, 185, 129, 0.22);
-    color: var(--fg-primary);
-  }
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
 }
 
 .font-mono {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: 'JetBrains Mono', monospace;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+.bg-grid-dark {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
-/* Architectural 36x36 hairline grid */
-.bg-grid-subtle {
-  background-size: 36px 36px;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+.bg-grid-light {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
 }
 
-.hairline-border {
-  border: 1px solid var(--border-hairline);
+.animation-delay-200 {
+  animation-delay: 200ms;
 }
 
-.hairline-card {
-  background-color: var(--surface-card);
-  border: 1px solid var(--border-hairline);
-  border-radius: 10px;
-  box-shadow: var(--hairline-shadow);
-  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
-}
-
-.hairline-card:hover {
-  border-color: var(--border-hover);
-  box-shadow: var(--hairline-shadow-hover);
-}
-
-.eyebrow {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.6875rem;
-  line-height: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--primary);
-  font-weight: 500;
-}
-
-/* Dashed relation flow animation for Skydive canvas */
-@keyframes dash-flow {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
-
-.animate-dash-flow {
-  animation: dash-flow 1.4s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-dash-flow {
-    animation: none;
-  }
+.animation-delay-400 {
+  animation-delay: 400ms;
 }
