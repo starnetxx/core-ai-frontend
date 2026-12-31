@@ -34,54 +34,60 @@ export const UseCases: React.FC = () => {
   return (
     <section
       id="use-cases"
-      className="py-20 md:py-28 px-4 sm:px-6 bg-[#F8F9FA] border-b border-[#E4E4E7]"
+      className="bg-[#F7F7F8] py-24 md:py-32 px-4 sm:px-6 border-t border-black/[0.06]"
     >
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         viewport={{ once: true, amount: 0.15 }}
         className="max-w-6xl mx-auto"
       >
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#1E8E3E] mb-3">
+        <div className="max-w-2xl mb-14">
+          <p className="text-sm font-medium text-[#71717A] mb-3">
             Deployments
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
+          <h2 className="font-sans text-3xl sm:text-[2.5rem] leading-[1.12] font-medium tracking-[-0.03em] text-[#0B0D0F]">
             Real-world use cases
           </h2>
         </div>
 
-        {/* Clean Light Featured Use Case */}
-        <div className="mb-6 bg-white rounded-2xl p-8 sm:p-10 border border-[#E4E4E7] border-l-4 border-l-[#1E8E3E]">
-          <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#1E8E3E] mb-2">
-            {featuredCase.tag}
-          </p>
-          <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-3">
-            {featuredCase.title}
-          </h3>
-          <p className="text-base text-slate-600 leading-relaxed max-w-4xl">
-            {featuredCase.desc}
-          </p>
-        </div>
-
-        {/* 2x2 Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {standardCases.map((item) => (
-            <div
-              key={item.title}
-              className="bg-white p-7 sm:p-8 rounded-2xl border border-[#E4E4E7] transition-colors duration-200 hover:border-slate-300"
-            >
-              <p className="text-xs font-mono uppercase tracking-[0.14em] text-slate-500 mb-2">
-                {item.tag}
+        {/* Flagship Asymmetric Deployment Card */}
+        <article className="rounded-[24px] bg-white p-8 sm:p-12 border border-black/[0.06] mb-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div className="lg:col-span-4">
+              <p className="text-[13px] font-medium text-[#71717A] mb-2.5">
+                {featuredCase.tag}
               </p>
-              <h3 className="font-display text-xl font-bold text-[#0F172A] mb-2">
-                {item.title}
+              <h3 className="font-sans text-2xl sm:text-[1.75rem] leading-[1.2] font-medium tracking-[-0.025em] text-[#0B0D0F]">
+                {featuredCase.title}
               </h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {item.desc}
+            </div>
+            <div className="lg:col-span-8 lg:pt-7">
+              <p className="text-base sm:text-[17px] text-[#52525B] leading-[1.65]">
+                {featuredCase.desc}
               </p>
             </div>
+          </div>
+        </article>
+
+        {/* 2x2 Domain Deployment Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {standardCases.map((item) => (
+            <article
+              key={item.title}
+              className="rounded-[20px] bg-white p-7 sm:p-9 border border-black/[0.06] hover:border-black/[0.14] transition-colors duration-200"
+            >
+              <p className="text-[13px] font-medium text-[#71717A] mb-2.5">
+                {item.tag}
+              </p>
+              <h3 className="font-sans text-xl sm:text-[1.35rem] leading-[1.25] font-medium tracking-[-0.02em] text-[#0B0D0F] mb-3">
+                {item.title}
+              </h3>
+              <p className="text-[15px] sm:text-base text-[#52525B] leading-[1.65]">
+                {item.desc}
+              </p>
+            </article>
           ))}
         </div>
       </motion.div>

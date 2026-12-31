@@ -18,53 +18,53 @@ export const Benefits: React.FC = () => {
   return (
     <section
       id="benefits"
-      className="py-20 md:py-28 bg-white px-4 sm:px-6 border-b border-[#E4E4E7]"
+      className="bg-white py-24 md:py-32 px-4 sm:px-6 border-t border-black/[0.06]"
     >
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         viewport={{ once: true, amount: 0.15 }}
         className="max-w-6xl mx-auto"
       >
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#1E8E3E] mb-3">
-            Deliverables
+        <div className="max-w-2xl mb-14">
+          <p className="text-sm font-medium text-[#71717A] mb-3">
+            Capabilities
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] mb-3">
+          <h2 className="font-sans text-3xl sm:text-[2.5rem] leading-[1.12] font-medium tracking-[-0.03em] text-[#0B0D0F] mb-4">
             What teams actually get
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+          <p className="text-base sm:text-[17px] text-[#52525B] leading-[1.65]">
             Ten core primitives engineered for deterministic spatial perception.
           </p>
         </div>
 
-        {/* Balanced 2-column grid (5 rows x 2 columns = 10 items, zero orphan cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {items.map((title, idx) => (
-            <div
-              key={idx}
-              className="bg-[#F8F9FA] border border-[#E4E4E7] rounded-xl px-5 py-4 flex items-start gap-3.5 transition-colors duration-150 hover:border-slate-300"
-            >
-              <svg
-                className="w-5 h-5 text-[#1E8E3E] mt-0.5 flex-shrink-0"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
+        {/* 2-column hairline editorial specification ledger (5 rows x 2 columns, zero orphans) */}
+        <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-14">
+          {items.map((title, idx) => {
+            const isLast = idx === items.length - 1;
+            const isSecondToLast = idx === items.length - 2;
+            const bottomBorderClass = isLast
+              ? 'border-b border-black/[0.08]'
+              : isSecondToLast
+                ? 'md:border-b md:border-black/[0.08]'
+                : '';
+
+            return (
+              <li
+                key={idx}
+                className={`border-t border-black/[0.08] py-5 flex items-baseline gap-4 ${bottomBorderClass}`}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2.4"
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <p className="text-sm sm:text-base font-medium text-[#0F172A] leading-snug">
-                {title}
-              </p>
-            </div>
-          ))}
-        </div>
+                <span className="text-xs font-mono text-[#71717A] tabular-nums shrink-0">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <p className="text-[15px] sm:text-base font-normal text-[#0B0D0F] leading-relaxed">
+                  {title}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
       </motion.div>
     </section>
   );

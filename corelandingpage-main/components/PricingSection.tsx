@@ -47,7 +47,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
       price: currency === 'USD' ? '$0' : '₦0',
       period: '/mo',
       highlighted: false,
-      ctaLabel: 'Start Free',
+      ctaLabel: 'Start free',
       ctaHref: APP_LINKS.signup,
       features: [
         '50 analyses/mo',
@@ -59,7 +59,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
     },
     {
       name: 'Pro',
-      badge: 'Most Popular',
+      badge: 'Most popular',
       subtitle: 'For teams running audits and agent workflows.',
       price: proPrice,
       period: '/mo',
@@ -96,7 +96,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
   return (
     <section
       id="pricing"
-      className="py-20 md:py-28 px-4 sm:px-6 bg-white border-t border-[#E4E4E7]"
+      className="bg-white py-24 md:py-36 px-4 sm:px-6 border-t border-black/[0.06]"
     >
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -105,34 +105,34 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
         viewport={{ once: true, amount: 0.15 }}
         className="max-w-6xl mx-auto"
       >
-        {/* Header + Clean Toggles */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+        {/* Spacious Header & Full-Pill Segmented Controls */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 md:mb-16">
           <div className="max-w-xl">
-            <p className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#1E8E3E] mb-3">
+            <p className="text-sm font-medium text-[#52525B] mb-3">
               Pricing
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] mb-3">
+            <h2 className="font-sans text-3xl sm:text-4xl md:text-[2.75rem] font-medium tracking-[-0.03em] leading-[1.08] text-[#0B0D0F] mb-4">
               Simple, transparent plans
             </h2>
-            <p className="text-base sm:text-lg text-slate-600">
+            <p className="text-base sm:text-[17px] leading-relaxed text-[#52525B]">
               Start free and scale with predictable monthly plans or non-expiring credit packs.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {/* Monthly / Annual (-20%) Toggle */}
+            {/* Monthly / Annual (-20%) Segmented Pill */}
             <div
-              className="inline-flex bg-[#F4F4F5] p-1 rounded-lg border border-[#E4E4E7]"
+              className="inline-flex items-center rounded-full bg-[#F4F4F5] p-1"
               role="group"
               aria-label="Billing interval"
             >
               <button
                 type="button"
                 onClick={() => setAnnual(false)}
-                className={`px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors duration-150 ${
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-150 ${
                   !annual
-                    ? 'bg-white text-[#0F172A] shadow-sm'
-                    : 'text-slate-600 hover:text-[#0F172A]'
+                    ? 'bg-white text-[#0B0D0F] shadow-sm'
+                    : 'text-[#52525B] hover:text-[#0B0D0F]'
                 }`}
               >
                 Monthly
@@ -140,29 +140,30 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setAnnual(true)}
-                className={`px-3.5 py-1.5 rounded-md text-sm font-medium transition-colors duration-150 ${
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-150 ${
                   annual
-                    ? 'bg-white text-[#0F172A] shadow-sm'
-                    : 'text-slate-600 hover:text-[#0F172A]'
+                    ? 'bg-white text-[#0B0D0F] shadow-sm'
+                    : 'text-[#52525B] hover:text-[#0B0D0F]'
                 }`}
               >
-                Annual <span className="text-[#1E8E3E] font-semibold">-20%</span>
+                Annual{' '}
+                <span className="text-[#15803D] font-medium tabular-nums">-20%</span>
               </button>
             </div>
 
-            {/* USD / NGN Toggle */}
+            {/* USD ($) / NGN (₦) Segmented Pill */}
             <div
-              className="inline-flex bg-[#F4F4F5] p-1 rounded-lg border border-[#E4E4E7]"
+              className="inline-flex items-center rounded-full bg-[#F4F4F5] p-1"
               role="group"
               aria-label="Currency"
             >
               <button
                 type="button"
                 onClick={() => setCurrency('USD')}
-                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150 ${
+                className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-150 ${
                   currency === 'USD'
-                    ? 'bg-white text-[#0F172A] shadow-sm'
-                    : 'text-slate-600 hover:text-[#0F172A]'
+                    ? 'bg-white text-[#0B0D0F] shadow-sm'
+                    : 'text-[#52525B] hover:text-[#0B0D0F]'
                 }`}
               >
                 USD ($)
@@ -170,10 +171,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setCurrency('NGN')}
-                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150 ${
+                className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-150 ${
                   currency === 'NGN'
-                    ? 'bg-white text-[#0F172A] shadow-sm'
-                    : 'text-slate-600 hover:text-[#0F172A]'
+                    ? 'bg-white text-[#0B0D0F] shadow-sm'
+                    : 'text-[#52525B] hover:text-[#0B0D0F]'
                 }`}
               >
                 NGN (₦)
@@ -182,58 +183,65 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           </div>
         </div>
 
-        {/* 3 Clean Subscription Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        {/* 3 Serene Subscription Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-stretch">
           {tiers.map((tier) => (
             <div
               key={tier.name}
-              className={`rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-colors duration-200 ${
+              className={`rounded-[24px] p-8 sm:p-9 flex flex-col justify-between transition-colors duration-200 ${
                 tier.highlighted
-                  ? 'bg-white border-2 border-[#34A853] shadow-sm'
-                  : 'bg-[#F8F9FA] border border-[#E4E4E7] hover:border-slate-300'
+                  ? 'bg-white border border-[#0B0D0F] shadow-[0_2px_8px_rgba(0,0,0,0.03),0_16px_40px_rgba(0,0,0,0.04)]'
+                  : 'bg-[#F7F7F8] border border-black/[0.06]'
               }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <h3 className="font-display text-xl font-bold text-[#0F172A]">
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <h3 className="font-sans text-xl font-medium tracking-[-0.02em] text-[#0B0D0F]">
                     {tier.name}
                   </h3>
                   {tier.badge && (
-                    <span className="text-xs font-semibold text-[#1E8E3E] bg-[#34A853]/10 px-2.5 py-0.5 rounded-md">
+                    <span className="text-xs font-medium text-[#15803D] bg-[#15803D]/[0.08] rounded-full px-3 py-0.5">
                       {tier.badge}
                     </span>
                   )}
                 </div>
-                <p className="text-sm text-slate-600 mb-6">{tier.subtitle}</p>
+                <p className="text-sm text-[#52525B] leading-relaxed mb-7 md:min-h-[44px]">
+                  {tier.subtitle}
+                </p>
 
-                <div className="mb-6 pb-6 border-b border-[#E4E4E7] tabular-nums">
-                  <span className="font-display text-4xl font-bold text-[#0F172A]">
-                    {tier.price}
-                  </span>
-                  <span className="text-sm text-slate-500 ml-1">{tier.period}</span>
+                <div className="mb-7 pb-7 border-b border-black/[0.08] tabular-nums">
+                  <div className="flex items-baseline">
+                    <span className="font-sans text-[2.75rem] leading-none font-medium tracking-[-0.035em] text-[#0B0D0F]">
+                      {tier.price}
+                    </span>
+                    <span className="text-sm text-[#52525B] ml-1.5">
+                      {tier.period}
+                    </span>
+                  </div>
                   {annual && tier.name !== 'Sandbox' && (
-                    <p className="text-xs text-[#1E8E3E] font-medium mt-1">
+                    <p className="text-xs font-medium text-[#15803D] mt-2.5">
                       Billed annually (save 20%)
                     </p>
                   )}
                 </div>
 
-                <ul className="space-y-3 mb-8">
+                <ul className="space-y-3.5 mb-9">
                   {tier.features.map((feat) => (
                     <li
                       key={feat}
-                      className="flex items-start gap-2.5 text-sm text-slate-700"
+                      className="flex items-start gap-3 text-sm text-[#52525B] leading-relaxed tabular-nums"
                     >
                       <svg
-                        className="w-4 h-4 text-[#1E8E3E] mt-0.5 flex-shrink-0"
+                        className="w-4 h-4 text-[#0B0D0F] mt-0.5 flex-shrink-0"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
+                        aria-hidden="true"
                       >
                         <path
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          strokeWidth="2.4"
+                          strokeWidth="1.8"
                           d="M5 13l4 4L19 7"
                         />
                       </svg>
@@ -245,10 +253,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
               <a
                 href={tier.ctaHref}
-                className={`w-full inline-flex items-center justify-center py-3 px-4 rounded-xl text-sm font-semibold transition-colors duration-150 ${
+                className={`w-full inline-flex items-center justify-center rounded-full py-3 px-5 text-sm font-medium transition-colors duration-150 ${
                   tier.highlighted
-                    ? 'bg-[#34A853] text-white hover:bg-[#1E8E3E]'
-                    : 'bg-white border border-[#E4E4E7] text-[#0F172A] hover:bg-[#0F172A] hover:text-white hover:border-[#0F172A]'
+                    ? 'bg-[#0B0D0F] text-white hover:bg-[#1E2329]'
+                    : 'bg-white text-[#0B0D0F] border border-black/[0.12] hover:border-black/[0.28] hover:bg-[#FAFAFA]'
                 }`}
               >
                 {tier.ctaLabel}
@@ -257,18 +265,18 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           ))}
         </div>
 
-        {/* Compact Horizontal Prepaid Audit Credit Packs Strip */}
-        <div className="mt-8 bg-[#F8F9FA] border border-[#E4E4E7] rounded-2xl px-6 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        {/* Serene Horizontal Prepaid Audit Credit Packs Strip */}
+        <div className="mt-8 rounded-[20px] bg-[#F7F7F8] border border-black/[0.06] px-6 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <p className="text-sm font-semibold text-[#0F172A]">
+            <p className="text-[15px] font-medium tracking-[-0.015em] text-[#0B0D0F]">
               Prepaid Audit Credit Packs{' '}
-              <span className="font-normal text-slate-500">— credits never expire</span>
+              <span className="font-normal text-[#52525B]">— credits never expire</span>
             </p>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-sm text-[#52525B] mt-1.5 leading-relaxed">
               Pay globally with Stripe (USD) or locally with Paystack (NGN/cards).{' '}
               <a
                 href={APP_LINKS.pricing}
-                className="font-semibold text-[#1E8E3E] hover:text-[#166d2e] transition-colors"
+                className="font-medium text-[#0B0D0F] underline decoration-black/20 underline-offset-4 hover:decoration-[#0B0D0F] transition-colors duration-150"
               >
                 Full plan details →
               </a>
@@ -278,20 +286,20 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           <div className="flex flex-wrap items-center gap-3 tabular-nums">
             <a
               href={APP_LINKS.billing}
-              className="inline-flex items-center gap-2 bg-white border border-[#E4E4E7] hover:border-slate-300 rounded-xl px-4 py-2.5 text-sm transition-colors duration-150"
+              className="inline-flex items-center gap-2.5 rounded-full bg-white border border-black/[0.10] hover:border-black/[0.25] px-5 py-2.5 text-sm transition-colors duration-150"
             >
-              <span className="font-semibold text-[#0F172A]">Audit Pack 100</span>
-              <span className="text-slate-500">·</span>
-              <span className="font-mono font-semibold text-[#1E8E3E]">{pack100Price}</span>
+              <span className="font-medium text-[#0B0D0F]">Audit Pack 100</span>
+              <span className="text-black/25">·</span>
+              <span className="font-medium text-[#52525B]">{pack100Price}</span>
             </a>
 
             <a
               href={APP_LINKS.billing}
-              className="inline-flex items-center gap-2 bg-white border border-[#E4E4E7] hover:border-slate-300 rounded-xl px-4 py-2.5 text-sm transition-colors duration-150"
+              className="inline-flex items-center gap-2.5 rounded-full bg-white border border-black/[0.10] hover:border-black/[0.25] px-5 py-2.5 text-sm transition-colors duration-150"
             >
-              <span className="font-semibold text-[#0F172A]">Studio Pack 350</span>
-              <span className="text-slate-500">·</span>
-              <span className="font-mono font-semibold text-[#1E8E3E]">{pack350Price}</span>
+              <span className="font-medium text-[#0B0D0F]">Studio Pack 350</span>
+              <span className="text-black/25">·</span>
+              <span className="font-medium text-[#52525B]">{pack350Price}</span>
             </a>
           </div>
         </div>

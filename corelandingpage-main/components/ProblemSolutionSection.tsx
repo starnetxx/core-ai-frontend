@@ -1,114 +1,112 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+const pillars = [
+  {
+    index: '01',
+    title: 'Persistent Identity',
+    desc: 'Stable UUIDs across heavy occlusion, motion blur, and camera handoffs.',
+  },
+  {
+    index: '02',
+    title: 'Compositional Scene Graphs',
+    desc: 'Continuous relational tracking (cup on book, operator holding tool).',
+  },
+  {
+    index: '03',
+    title: 'Stateful Memory & Self-Aware Reliability',
+    desc: 'Live confidence scoring, heat capacity, and pre-failure cascade alerts.',
+  },
+];
+
 export const ProblemSolutionSection: React.FC = () => {
   return (
     <section
       id="platform"
-      className="py-20 md:py-28 bg-[#F8F9FA] px-4 sm:px-6 border-b border-[#E4E4E7]"
+      className="bg-white py-24 md:py-36 px-5 sm:px-8 border-t border-black/[0.06]"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: 'easeOut' }}
-        viewport={{ once: true, amount: 0.15 }}
-        className="max-w-6xl mx-auto"
-      >
-        <div className="max-w-2xl mb-14">
-          <p className="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#1E8E3E] mb-3">
-            The Platform
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] mb-3">
-            A stateful memory layer for vision models
-          </h2>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            CORE sits between perception and action so the world doesn’t reset every time a frame changes.
-          </p>
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Sticky Left Column */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28 self-start">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            viewport={{ once: true, amount: 0.15 }}
+          >
+            <p className="text-[13px] font-medium text-[#71717A] mb-4">
+              Platform
+            </p>
+            <h2 className="font-sans text-3xl sm:text-[2.5rem] lg:text-[2.75rem] font-medium tracking-[-0.032em] leading-[1.08] text-[#0B0D0F] mb-5">
+              A stateful memory layer for vision models
+            </h2>
+            <p className="text-base sm:text-[17px] text-[#52525B] leading-[1.65] max-w-md">
+              CORE sits between perception and action so the world doesn’t reset every time a frame changes.
+            </p>
+          </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {/* The Problem */}
-          <div className="bg-white p-8 sm:p-10 rounded-2xl border border-[#E4E4E7] flex flex-col justify-between">
-            <div>
-              <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-rose-600 mb-4">
-                Stateless Vision
-              </p>
-              <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-4">
-                The Problem
-              </h3>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
-                Modern VLMs are powerful but stateless. They treat every frame as new. Objects disappear behind occlusions. Scene graphs collapse. Long-horizon tasks fail without warning.
-              </p>
-            </div>
+        {/* Editorial Contrast Right Column */}
+        <div className="lg:col-span-7 space-y-10">
+          {/* The problem */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            viewport={{ once: true, amount: 0.15 }}
+            className="border-t border-black/[0.1] pt-7"
+          >
+            <h3 className="font-sans text-xl sm:text-[1.375rem] font-medium tracking-[-0.02em] text-[#0B0D0F] mb-4">
+              The problem
+            </h3>
+            <p className="text-base sm:text-[18px] text-[#52525B] leading-[1.65]">
+              Modern VLMs are powerful but stateless. They treat every frame as new. Objects disappear behind occlusions. Scene graphs collapse. Long-horizon tasks fail without warning.
+            </p>
+            <p className="mt-6 pt-5 border-t border-black/[0.06] text-[15px] text-[#52525B] leading-[1.65]">
+              <span className="font-medium text-[#0B0D0F]">Result: </span>
+              robots drop tools, AR overlays drift, and surveillance systems lose continuity.
+            </p>
+          </motion.div>
 
-            <div className="bg-[#F8F9FA] p-4 sm:p-5 rounded-xl border border-[#E4E4E7]">
-              <p className="text-sm text-slate-700 leading-relaxed">
-                <span className="font-semibold text-[#0F172A]">Result: </span>
-                robots drop tools, AR overlays drift, and surveillance systems lose continuity.
-              </p>
-            </div>
-          </div>
+          {/* How CORE solves it */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            viewport={{ once: true, amount: 0.15 }}
+            className="rounded-[24px] bg-[#F7F7F8] p-8 sm:p-10 border border-black/[0.06]"
+          >
+            <h3 className="font-sans text-xl sm:text-[1.375rem] font-medium tracking-[-0.02em] text-[#0B0D0F] mb-7">
+              How CORE solves it
+            </h3>
 
-          {/* CORE Solves It */}
-          <div className="bg-white p-8 sm:p-10 rounded-2xl border border-[#34A853]/40 flex flex-col justify-between">
-            <div>
-              <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-[#1E8E3E] mb-4">
-                Stateful World Model
-              </p>
-              <h3 className="font-display text-2xl font-bold text-[#0F172A] mb-6">
-                CORE Solves It
-              </h3>
+            <ul className="divide-y divide-black/[0.06]">
+              {pillars.map((item) => (
+                <li
+                  key={item.title}
+                  className="py-5 first:pt-0 last:pb-0 flex items-start gap-4"
+                >
+                  <span className="text-xs font-mono text-[#71717A] tabular-nums pt-1 select-none">
+                    {item.index}
+                  </span>
+                  <div>
+                    <p className="text-[16px] font-medium text-[#0B0D0F] tracking-[-0.015em]">
+                      {item.title}
+                    </p>
+                    <p className="text-[15.5px] text-[#52525B] leading-[1.65] mt-1">
+                      {item.desc}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
 
-              <ul className="space-y-4 mb-8">
-                {[
-                  {
-                    title: 'Persistent Identity',
-                    desc: 'Stable UUIDs across heavy occlusion, motion blur, and camera handoffs.',
-                  },
-                  {
-                    title: 'Compositional Scene Graphs',
-                    desc: 'Continuous relational tracking (cup on book, operator holding tool).',
-                  },
-                  {
-                    title: 'Stateful Memory & Self-Aware Reliability',
-                    desc: 'Live confidence scoring, heat capacity, and pre-failure cascade alerts.',
-                  },
-                ].map((item) => (
-                  <li key={item.title} className="flex items-start gap-3">
-                    <svg
-                      className="w-5 h-5 text-[#1E8E3E] mt-0.5 flex-shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2.4"
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                    <div>
-                      <p className="font-semibold text-[#0F172A] text-sm sm:text-base">
-                        {item.title}
-                      </p>
-                      <p className="text-sm text-slate-600 leading-relaxed mt-0.5">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="bg-[#34A853]/[0.06] p-4 sm:p-5 rounded-xl border border-[#34A853]/20">
-              <p className="text-sm text-[#0F172A] font-medium leading-relaxed">
-                All in a lightweight vector-graph layer that runs at edge speed.
-              </p>
-            </div>
-          </div>
+            <p className="mt-7 pt-6 border-t border-black/[0.08] text-[15px] font-medium text-[#0B0D0F] leading-[1.6]">
+              All in a lightweight vector-graph layer that runs at edge speed.
+            </p>
+          </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };
