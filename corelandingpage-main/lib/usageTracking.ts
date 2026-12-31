@@ -22,11 +22,16 @@ export async function trackDemoSession(userId: string) {
 
 export async function updateDemoInteraction(sessionId: string) {
   try {
+    const { data: current } = await supabase
+      .from('demo_usage')
+      .select('interactions')
+      .eq('id', sessionId)
+      .single();
+
+    const nextCount = (current?.interactions ?? 0) + 1;
     const { error } = await supabase
       .from('demo_usage')
-      .update({
-        interactions: supabase.rpc('increment', { row_id: sessionId }),
-      })
+      .update({ interactions: nextCount })
       .eq('id', sessionId);
 
     if (error) throw error;

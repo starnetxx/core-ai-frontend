@@ -55,7 +55,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     }
   };
 
-  const updateStatus = async (table: string, id: string, status: string) => {
+  const updateStatus = async (
+    table: 'pricing_inquiries' | 'contact_submissions',
+    id: string,
+    status: string
+  ) => {
     try {
       await supabase.from(table).update({ status }).eq('id', id);
       fetchData();

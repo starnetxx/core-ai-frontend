@@ -3,7 +3,7 @@
   command = "cd corelandingpage-main && npm install && npm run build"
 
 [build.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "20"
 
 # Redirect /demo to demo folder
 [[redirects]]
